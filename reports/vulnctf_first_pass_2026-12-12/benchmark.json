@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "manifest": "D:\\NAUCHKA2026\\benchmark\\vulnctf_manifest.json",
+  "manifest_sha256": "6436ece221a737d2c6654a8cb0c4ed6e2378fbfb47647e889bda6a917e434c19",
+  "source_commits": {
+    "vulnctf-owasp-learning-lab": "9e143be628073bb263448e7878933df1da6d68fa"
+  },
+  "methodology": {
+    "matching": {
+      "unit": "CWE + relative file + line tolerance",
+      "line_tolerance": 2,
+      "scope": [
+        "CWE-78",
+        "CWE-79",
+        "CWE-89"
+      ]
+    },
+    "rule_to_cwe": {
+      "SQLI-": "CWE-89",
+      "CMD-EXEC-": "CWE-78",
+      "XSS-": "CWE-79",
+      "FLASK-CSRF-": "CWE-352",
+      "CSRF-TPL-": "CWE-352",
+      "PY-DANGEROUS-": "CWE-94",
+      "DESERIALIZATION-": "CWE-502",
+      "FLASK-CONFIG-": "CWE-489"
+    },
+    "note": "Metrics cover only the declared CWE scope and use independently documented labels."
+  },
+  "summary": {
+    "cases": 1,
+    "expected_instances": 4,
+    "tp": 4,
+    "fp": 2,
+    "fn": 0,
+    "precision_percent": 66.67,
+    "recall_percent": 100.0,
+    "f1_percent": 80.0
+  },
+  "cases": [
+    {
+      "id": "vulnctf-new-holdout",
+      "kind": "vulnerable",
+      "target": "external/vulnctf-owasp-learning-lab",
+      "expected": 4,
+      "tp": 4,
+      "fp": 2,
+      "fn": 0,
+      "ignored_out_of_scope_findings": 7,
+      "detections": [
+        {
+          "status": "TP",
+          "rule_id": "SQLI-002",
+          "cwe": "CWE-89",
+          "file": "app.py",
+          "line": 44,
+          "related_lines": [
+            46
+          ],
+          "evidence": "query = f\"SELECT * FROM users WHERE username='{username}' AND password='{password}'\""
+        },
+        {
+          "status": "TP",
+          "rule_id": "CMD-EXEC-001",
+          "cwe": "CWE-78",
+          "file": "app.py",
+          "line": 106,
+          "related_lines": [],
+          "evidence": "output = subprocess.check_output(command, shell=True, stderr=subprocess.STDOUT, timeout=5).decode()"
+        },
+        {
+          "status": "FP",
+          "rule_id": "XSS-TPL-001",
+          "cwe": "CWE-79",
+          "file": "templates/challenge.html",
+          "line": 27,
+          "related_lines": [],
+          "evidence": "{{ message | safe }}"
+        },
+        {
+          "status": "FP",
+          "rule_id": "XSS-TPL-001",
+          "cwe": "CWE-79",
+          "file": "templates/writeup.html",
+          "line": 66,
+          "related_lines": [],
+          "evidence": "{{ post.content | safe }}"
+        },
+        {
+          "status": "TP",
+          "rule_id": "XSS-TPL-001",
+          "cwe": "CWE-79",
+          "file": "templates/xss.html",
+          "line": 31,
+          "related_lines": [],
+          "evidence": "{{ search | safe }}"
+        },
+        {
+          "status": "TP",
+          "rule_id": "XSS-TPL-001",
+          "cwe": "CWE-79",
+          "file": "templates/xss.html",
+          "line": 37,
+          "related_lines": [],
+          "evidence": "{{ post.content | safe }}"
+        }
+      ],
+      "missed_labels": []
+    }
+  ]
+}

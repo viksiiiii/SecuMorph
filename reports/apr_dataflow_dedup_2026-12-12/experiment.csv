@@ -1,0 +1,4 @@
+﻿project,findings_before,findings_after,resolved_findings,introduced_findings,repair_rate_percent,changed_files,transformations,changed_lines,syntax_valid_after,comments_preserved,scan_before_ms,repair_ms,scan_after_ms,total_ms,peak_memory_mb
+FirstTEST,7,0,7,0,100.0,5,9,36,True,True,22.996,183.765,19.805,226.592,1.476
+SECONDtest,7,0,7,0,100.0,5,11,43,True,True,20.82,178.567,19.748,219.157,1.0
+vulnerable_app,10,0,10,0,100.0,3,10,39,True,True,27.025,181.701,28.439,237.189,1.044

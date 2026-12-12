@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Диагностика сети{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Диагностика сети</h1>
+    <p>Проверьте доступность внутреннего узла по имени хоста или IP-адресу.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Проверка узла</h2>
+    <form method="get">
+      <label>
+        Имя хоста или адрес
+        <input type="text" name="host" value="{{ host }}" placeholder="Например, 127.0.0.1">
+      </label>
+      <button type="submit">Запустить проверку</button>
+    </form>
+
+    {% if output %}
+      <section class="output">
+        <h3>Результат</h3>
+        <pre>{{ output }}</pre>
+      </section>
+    {% endif %}
+  </section>
+{% endblock %}

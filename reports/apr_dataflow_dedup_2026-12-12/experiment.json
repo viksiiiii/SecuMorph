@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-12T19:28:29.620806+00:00",
+  "methodology_note": "Resolved and introduced findings are measured by rule ID, relative file path, and normalized evidence. Precision and recall require an independently labeled corpus and are not inferred here.",
+  "summary": {
+    "projects": 3,
+    "findings_before": 24,
+    "findings_after": 0,
+    "resolved_findings": 24,
+    "introduced_findings": 0,
+    "repair_rate_percent": 100.0,
+    "all_syntax_valid": true,
+    "all_comments_preserved": true
+  },
+  "projects": [
+    {
+      "project": "FirstTEST",
+      "source_path": "D:\\NAUCHKA2026\\FirstTEST",
+      "scanned_files": 9,
+      "findings_before": 7,
+      "findings_after": 0,
+      "resolved_findings": 7,
+      "introduced_findings": 0,
+      "repair_rate_percent": 100.0,
+      "changed_files": 5,
+      "transformations": 9,
+      "changed_lines": 36,
+      "syntax_valid_after": true,
+      "syntax_errors": [],
+      "comments_before": 0,
+      "comments_preserved": true,
+      "tests_before": {
+        "status": "not_run"
+      },
+      "tests_after": {
+        "status": "not_run"
+      },
+      "scan_before_ms": 22.996,
+      "repair_ms": 183.765,
+      "scan_after_ms": 19.805,
+      "total_ms": 226.592,
+      "peak_memory_mb": 1.476,
+      "rules_before": {
+        "CMD-EXEC-001": 1,
+        "CSRF-TPL-001": 1,
+        "FLASK-CSRF-001": 1,
+        "SQLI-002": 1,
+        "XSS-TPL-001": 1,
+        "XSS-TPL-002": 1,
+        "XSS-TPL-004": 1
+      },
+      "rules_after": {},
+      "resolved_by_rule": {
+        "CMD-EXEC-001": 1,
+        "CSRF-TPL-001": 1,
+        "FLASK-CSRF-001": 1,
+        "SQLI-002": 1,
+        "XSS-TPL-001": 1,
+        "XSS-TPL-002": 1,
+        "XSS-TPL-004": 1
+      },
+      "introduced_by_rule": {}
+    },
+    {
+      "project": "SECONDtest",
+      "source_path": "D:\\NAUCHKA2026\\SECONDtest",
+      "scanned_files": 8,
+      "findings_before": 7,
+      "findings_after": 0,
+      "resolved_findings": 7,
+      "introduced_findings": 0,
+      "repair_rate_percent": 100.0,
+      "changed_files": 5,
+      "transformations": 11,
+      "changed_lines": 43,
+      "syntax_valid_after": true,
+      "syntax_errors": [],
+      "comments_before": 0,
+      "comments_preserved": true,
+      "tests_before": {
+        "status": "not_run"
+      },
+      "tests_after": {
+        "status": "not_run"
+      },
+      "scan_before_ms": 20.82,
+      "repair_ms": 178.567,
+      "scan_after_ms": 19.748,
+      "total_ms": 219.157,
+      "peak_memory_mb": 1.0,
+      "rules_before": {
+        "CMD-EXEC-001": 1,
+        "CSRF-TPL-001": 1,
+        "FLASK-CSRF-001": 1,
+        "SQLI-002": 1,
+        "XSS-TPL-001": 1,
+        "XSS-TPL-002": 1,
+        "XSS-TPL-004": 1
+      },
+      "rules_after": {},
+      "resolved_by_rule": {
+        "CMD-EXEC-001": 1,
+        "CSRF-TPL-001": 1,
+        "FLASK-CSRF-001": 1,
+        "SQLI-002": 1,
+        "XSS-TPL-001": 1,
+        "XSS-TPL-002": 1,
+        "XSS-TPL-004": 1
+      },
+      "introduced_by_rule": {}
+    },
+    {
+      "project": "vulnerable_app",
+      "source_path": "D:\\NAUCHKA2026\\vulnerable_app",
+      "scanned_files": 7,
+      "findings_before": 10,
+      "findings_after": 0,
+      "resolved_findings": 10,
+      "introduced_findings": 0,
+      "repair_rate_percent": 100.0,
+      "changed_files": 3,
+      "transformations": 10,
+      "changed_lines": 39,
+      "syntax_valid_after": true,
+      "syntax_errors": [],
+      "comments_before": 0,
+      "comments_preserved": true,
+      "tests_before": {
+        "status": "not_run"
+      },
+      "tests_after": {
+        "status": "not_run"
+      },
+      "scan_before_ms": 27.025,
+      "repair_ms": 181.701,
+      "scan_after_ms": 28.439,
+      "total_ms": 237.189,
+      "peak_memory_mb": 1.044,
+      "rules_before": {
+        "CMD-EXEC-001": 1,
+        "CSRF-TPL-001": 1,
+        "FLASK-CSRF-001": 1,
+        "SQLI-002": 1,
+        "XSS-001": 2,
+        "XSS-002": 2,
+        "XSS-TPL-001": 1,
+        "XSS-TPL-003": 1
+      },
+      "rules_after": {},
+      "resolved_by_rule": {
+        "CMD-EXEC-001": 1,
+        "CSRF-TPL-001": 1,
+        "FLASK-CSRF-001": 1,
+        "SQLI-002": 1,
+        "XSS-001": 2,
+        "XSS-002": 2,
+        "XSS-TPL-001": 1,
+        "XSS-TPL-003": 1
+      },
+      "introduced_by_rule": {}
+    }
+  ]
+}

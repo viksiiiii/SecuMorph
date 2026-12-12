@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Вход в кабинет{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Вход в кабинет</h1>
+    <p>Используйте учетные данные сотрудника или клиента для продолжения работы.</p>
+  </section>
+
+  <section class="two-col">
+    <article class="panel">
+      <h2>Авторизация</h2>
+      <form method="post">
+        <label>
+          Имя пользователя
+          <input type="text" name="username" placeholder="Введите логин">
+        </label>
+        <label>
+          Пароль
+          <input type="password" name="password" placeholder="Введите пароль">
+        </label>
+        <button type="submit">Войти</button>
+      </form>
+
+      {% if error %}
+        <div class="status-error" style="margin-top: 16px;">{{ error }}</div>
+      {% endif %}
+    </article>
+
+    <aside class="panel">
+      <h2>Профиль</h2>
+      {% if user %}
+        <div class="profile-card">
+          <h3>{{ user["username"] }}</h3>
+          <p>Роль: {{ user["role"] }}</p>
+          <p>Подразделение: {{ user["department"] }}</p>
+        </div>
+      {% else %}
+        <p class="empty">После успешного входа здесь появятся сведения о выбранной учетной записи.</p>
+      {% endif %}
+    </aside>
+  </section>
+{% endblock %}

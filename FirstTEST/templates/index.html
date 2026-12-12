@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FirstTEST: уязвимое веб-приложение</title>
+  <style>
+    body { margin: 0; background: #f5f7fb; color: #182230; font-family: Arial, sans-serif; }
+    main { width: min(980px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0; }
+    h1 { margin: 0 0 8px; font-size: 32px; }
+    p { color: #667085; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+    .card { background: #fff; border: 1px solid #d0d5dd; border-radius: 8px; padding: 18px; }
+    .card h2 { margin: 0 0 10px; font-size: 20px; }
+    a, button { color: #0f766e; font-weight: 700; }
+    code { background: #eef2f6; border-radius: 4px; padding: 2px 5px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>FirstTEST: уязвимое веб-приложение</h1>
+    <p>Это локальное учебное приложение специально содержит уязвимости для проверки статического анализатора.</p>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Отраженная XSS в HTML</h2>
+        <p>Пользовательский ввод выводится через Jinja с <code>|safe</code>.</p>
+        <a href="/xss?comment=%3Cscript%3Ealert('XSS-from-html')%3C/script%3E">Открыть подтверждение XSS</a>
+      </article>
+
+      <article class="card">
+        <h2>XSS в шаблоне .jinja</h2>
+        <p>Автоматическое экранирование отключено в отдельном файле <code>.jinja</code>.</p>
+        <a href="/note?text=%3Cimg%20src=x%20onerror=alert('XSS-from-jinja')%3E">Открыть подтверждение Jinja XSS</a>
+      </article>
+
+      <article class="card">
+        <h2>SQL-инъекция</h2>
+        <p>Попробуйте имя пользователя <code>' OR '1'='1' --</code> и любой пароль.</p>
+        <a href="/login">Открыть уязвимый вход</a>
+      </article>
+
+      <article class="card">
+        <h2>CSRF</h2>
+        <p>Форма перевода не содержит CSRF-токен.</p>
+        <a href="/transfer">Открыть форму перевода</a>
+      </article>
+
+      <article class="card">
+        <h2>Внедрение команд</h2>
+        <p>В Windows попробуйте хост <code>127.0.0.1 &amp; whoami</code>.</p>
+        <a href="/ping">Открыть инструмент ping</a>
+      </article>
+
+    </section>
+
+    {% if transfer_log %}
+      <section class="card" style="margin-top: 14px;">
+        <h2>Журнал переводов</h2>
+        <ul>
+          {% for item in transfer_log %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>

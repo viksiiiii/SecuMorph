@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "created": "2026-11-24",
+  "description": "Held-out Flask/Python corpus from public repositories not used to design the analyzer rules.",
+  "matching": {
+    "unit": "CWE + relative file + line tolerance",
+    "line_tolerance": 8,
+    "scope": ["CWE-78", "CWE-79", "CWE-89", "CWE-94", "CWE-352", "CWE-489", "CWE-502"]
+  },
+  "sources": [
+    {
+      "id": "flask-security-audit",
+      "repository": "https://github.com/hu-herrera/flask-security-audit",
+      "commit": "81a6d1f1bd385d8d0e9b42c9f56bb0c30bdef262",
+      "license": "MIT",
+      "ground_truth": "README.md, source annotations and author-provided fixes"
+    },
+    {
+      "id": "vulnerable-python-app",
+      "repository": "https://github.com/ryanmcmorrowsnyk/vulnerable-python-app",
+      "commit": "bf9c954b327a5ec872b7fd65642760b3837af531",
+      "license": "MIT stated in README; no separate LICENSE file in the pinned snapshot",
+      "ground_truth": "README.md vulnerability table and source annotations"
+    }
+  ],
+  "cases": [
+    {
+      "id": "audit-vulnerable",
+      "source_id": "flask-security-audit",
+      "target": "external/flask-security-audit/app",
+      "kind": "vulnerable",
+      "labels": [
+        {"cwe": "CWE-89", "file": "vulnerable_app.py", "line": 63, "name": "SQL injection"},
+        {"cwe": "CWE-78", "file": "vulnerable_app.py", "line": 99, "name": "OS command injection"},
+        {"cwe": "CWE-79", "file": "vulnerable_app.py", "line": 118, "name": "Reflected XSS"},
+        {"cwe": "CWE-352", "file": "vulnerable_app.py", "line": 125, "name": "Missing CSRF protection"},
+        {"cwe": "CWE-79", "file": "vulnerable_app.py", "line": 144, "name": "Stored XSS in comments"},
+        {"cwe": "CWE-489", "file": "vulnerable_app.py", "line": 158, "name": "Debug mode enabled"}
+      ]
+    },
+    {
+      "id": "audit-author-fixed",
+      "source_id": "flask-security-audit",
+      "target": "external/flask-security-audit/fixes",
+      "kind": "safe-control",
+      "labels": []
+    },
+    {
+      "id": "vulnerable-python-app",
+      "source_id": "vulnerable-python-app",
+      "target": "external/vulnerable-python-app",
+      "kind": "vulnerable",
+      "labels": [
+        {"cwe": "CWE-89", "file": "app.py", "line": 75, "name": "SQL injection"},
+        {"cwe": "CWE-78", "file": "app.py", "line": 92, "name": "Command injection"},
+        {"cwe": "CWE-79", "file": "app.py", "line": 132, "name": "Reflected XSS"},
+        {"cwe": "CWE-94", "file": "app.py", "line": 152, "name": "Code injection through eval"},
+        {"cwe": "CWE-502", "file": "app.py", "line": 163, "name": "Pickle deserialization"},
+        {"cwe": "CWE-502", "file": "app.py", "line": 203, "name": "Unsafe YAML deserialization"},
+        {"cwe": "CWE-489", "file": "app.py", "line": 296, "name": "Debug mode enabled"}
+      ]
+    }
+  ]
+}

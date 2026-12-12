@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Платежные заявки{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Платежные заявки</h1>
+    <p>Заполните форму перевода и проверьте статус отправки в журнале операций.</p>
+  </section>
+
+  <section class="two-col">
+    <article class="panel">
+      <h2>Новая заявка</h2>
+      <form method="post">
+        <label>
+          Получатель
+          <input type="text" name="recipient" placeholder="Введите имя или код получателя">
+        </label>
+        <label>
+          Сумма
+          <input type="text" name="amount" placeholder="Введите сумму в рублях">
+        </label>
+        <label>
+          Назначение платежа
+          <textarea name="purpose" placeholder="Укажите назначение перевода"></textarea>
+        </label>
+        <button type="submit">Отправить заявку</button>
+      </form>
+
+      {% if status_message %}
+        <div class="status-ok" style="margin-top: 16px;">{{ status_message }}</div>
+      {% endif %}
+    </article>
+
+    <aside class="panel">
+      <h2>Журнал операций</h2>
+      {% if payment_log %}
+        <div class="log-list">
+          <ul>
+            {% for item in payment_log %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% else %}
+        <p class="empty">После первой отправки формы здесь появятся последние записи журнала.</p>
+      {% endif %}
+    </aside>
+  </section>
+{% endblock %}

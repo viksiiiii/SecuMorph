@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Демо уязвимого Flask-приложения</title>
+</head>
+<body>
+  <h1>Демо уязвимого Flask-приложения</h1>
+  <nav>
+    <a href="/search?q=alice">Уязвимый поиск</a>
+    <a href="/safe-search?q=alice">Безопасный поиск</a>
+    <a href="/hello?name=студент">Демо XSS</a>
+    <a href="/transfer">Демо CSRF</a>
+  </nav>
+</body>
+</html>

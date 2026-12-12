@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Обратная связь{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Форма обратной связи</h1>
+    <p>Подготовьте тему и текст сообщения перед отправкой в рабочий канал поддержки.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Черновик обращения</h2>
+    <form method="get">
+      <label>
+        Тема
+        <input type="text" name="topic" value="{{ topic }}" placeholder="Например, запрос на изменение данных">
+      </label>
+      <label>
+        Текст сообщения
+        <textarea name="message" placeholder="Опишите обращение в свободной форме">{{ message }}</textarea>
+      </label>
+      <button type="submit">Показать предпросмотр</button>
+    </form>
+
+    {% if topic or preview_message %}
+      <section class="preview">
+        <h3>{{ topic or "Без темы" }}</h3>
+        <div>{{ preview_message | safe }}</div>
+      </section>
+    {% endif %}
+  </section>
+{% endblock %}

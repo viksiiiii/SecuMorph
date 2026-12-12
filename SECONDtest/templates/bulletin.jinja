@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Уведомления{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Редактор уведомлений</h1>
+    <p>Сформируйте текст служебного сообщения и проверьте внешний вид перед публикацией.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Подготовка публикации</h2>
+    <form method="get">
+      <label>
+        Заголовок
+        <input type="text" name="headline" value="{{ headline }}" placeholder="Введите заголовок сообщения">
+      </label>
+      <label>
+        Содержание
+        <textarea name="body" placeholder="Введите текст уведомления">{{ body }}</textarea>
+      </label>
+      <button type="submit">Обновить предпросмотр</button>
+    </form>
+
+    <section class="preview">
+      <h3>{{ headline }}</h3>
+      {% autoescape false %}
+        <div>{{ body }}</div>
+      {% endautoescape %}
+    </section>
+  </section>
+{% endblock %}

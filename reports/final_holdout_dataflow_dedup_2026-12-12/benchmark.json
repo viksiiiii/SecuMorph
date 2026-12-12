@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "manifest": "D:\\NAUCHKA2026\\benchmark\\final_manifest.json",
+  "manifest_sha256": "167deb197cf196373e4b7073cdfa9460712e26caacea7874a38d8a5bedcba2c3",
+  "source_commits": {
+    "security-assessment-lab": "c7a274622b17ef47a7a43ffcbd4591171085ddbe"
+  },
+  "methodology": {
+    "matching": {
+      "unit": "CWE + relative file + line tolerance",
+      "line_tolerance": 8,
+      "scope": [
+        "CWE-78",
+        "CWE-79",
+        "CWE-89",
+        "CWE-94",
+        "CWE-352",
+        "CWE-489",
+        "CWE-502"
+      ]
+    },
+    "rule_to_cwe": {
+      "SQLI-": "CWE-89",
+      "CMD-EXEC-": "CWE-78",
+      "XSS-": "CWE-79",
+      "FLASK-CSRF-": "CWE-352",
+      "CSRF-TPL-": "CWE-352",
+      "PY-DANGEROUS-": "CWE-94",
+      "DESERIALIZATION-": "CWE-502",
+      "FLASK-CONFIG-": "CWE-489"
+    },
+    "note": "Metrics cover only the declared CWE scope and use independently documented labels."
+  },
+  "summary": {
+    "cases": 1,
+    "expected_instances": 2,
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "precision_percent": 100.0,
+    "recall_percent": 100.0,
+    "f1_percent": 100.0
+  },
+  "cases": [
+    {
+      "id": "security-assessment-lab",
+      "kind": "mixed-vulnerable-and-safe",
+      "target": "external/final-flask-holdout2/app",
+      "expected": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "ignored_out_of_scope_findings": 0,
+      "detections": [
+        {
+          "status": "TP",
+          "rule_id": "SQLI-002",
+          "cwe": "CWE-89",
+          "file": "routes.py",
+          "line": 44,
+          "related_lines": [
+            56
+          ],
+          "evidence": "query = ("
+        },
+        {
+          "status": "TP",
+          "rule_id": "XSS-TPL-001",
+          "cwe": "CWE-79",
+          "file": "templates/xss.html",
+          "line": 47,
+          "related_lines": [],
+          "evidence": "{{ message | safe }}"
+        }
+      ],
+      "missed_labels": []
+    }
+  ]
+}

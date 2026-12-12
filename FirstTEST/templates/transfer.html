@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Демо CSRF</title>
+  <style>
+    body { margin: 0; background: #f7f9fc; color: #182230; font-family: Arial, sans-serif; }
+    main { width: min(860px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0; }
+    form, .box { background: #fff; border: 1px solid #d0d5dd; border-radius: 8px; padding: 18px; margin-top: 18px; }
+    label { display: block; margin-bottom: 12px; font-weight: 700; }
+    input { width: 100%; margin-top: 6px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    button { border: 0; border-radius: 6px; padding: 10px 14px; color: #fff; background: #0f766e; font-weight: 700; }
+    code { background: #eef2f6; border-radius: 4px; padding: 2px 5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/">Назад</a>
+    <h1>Демо перевода с CSRF</h1>
+    <p>В этой форме намеренно отсутствует CSRF-токен.</p>
+    <form method="post">
+      <label>
+        Получатель
+        <input name="target" value="attacker">
+      </label>
+      <label>
+        Сумма
+        <input name="amount" value="100">
+      </label>
+      <button type="submit">Перевести</button>
+    </form>
+
+    {% if message %}
+      <p><strong>{{ message }}</strong></p>
+    {% endif %}
+
+    <section class="box">
+      <h2>Внешнее подтверждение CSRF</h2>
+      <p>Откройте <code>csrf_attack.html</code> из папки <code>FirstTEST</code>, пока это приложение запущено.</p>
+    </section>
+
+    {% if transfer_log %}
+      <section class="box">
+        <h2>Журнал переводов</h2>
+        <ul>
+          {% for item in transfer_log %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>

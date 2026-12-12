@@ -1,0 +1,2 @@
+﻿id,kind,target,expected,tp,fp,fn,ignored_out_of_scope_findings
+security-assessment-lab,mixed-vulnerable-and-safe,external/final-flask-holdout2/app,2,2,0,0,0

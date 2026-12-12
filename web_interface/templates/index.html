@@ -1,0 +1,192 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Анализатор безопасности веб-приложений</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Статический анализ безопасности приложений</p>
+        <h1>Анализатор безопасности веб-приложений</h1>
+      </div>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <section class="alerts" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </section>
+      {% endif %}
+    {% endwith %}
+
+    <section class="upload-panel">
+      <form action="{{ url_for('scan_upload') }}" method="post" enctype="multipart/form-data" class="upload-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label class="dropzone">
+          <input id="file-input" type="file" name="files" multiple accept=".zip,.py,.html,.htm,.jinja,.jinja2">
+          <span class="drop-icon">+</span>
+          <span class="drop-main">
+            <span class="drop-title">ZIP-архив или исходные файлы</span>
+            <span id="file-list" class="file-list">Файлы еще не выбраны</span>
+          </span>
+          <span class="drop-meta">.py .html .jinja .zip</span>
+        </label>
+        <button type="submit" class="primary-button">Анализировать</button>
+      </form>
+    </section>
+
+    {% if summary %}
+      <section class="summary-grid" aria-label="Сводка анализа">
+        <div class="metric total">
+          <span>Количество уязвимостей</span>
+          <strong>{{ summary.total }}</strong>
+        </div>
+        <div class="metric critical">
+          <span>Критические</span>
+          <strong>{{ summary.critical }}</strong>
+        </div>
+        <div class="metric high">
+          <span>Высокие</span>
+          <strong>{{ summary.high }}</strong>
+        </div>
+        <div class="metric medium">
+          <span>Средние</span>
+          <strong>{{ summary.medium }}</strong>
+        </div>
+        <div class="metric low">
+          <span>Низкие</span>
+          <strong>{{ summary.low }}</strong>
+        </div>
+        <div class="metric info">
+          <span>Количество файлов</span>
+          <strong>{{ scanned_files }}</strong>
+        </div>
+      </section>
+
+      {% if repair_result %}
+        <section class="repair-result" aria-label="Результат автоматического исправления">
+          <div>
+            <p class="eyebrow">Проверка исправленной копии</p>
+            <h2>Уязвимостей до исправлений: {{ repair_result.before }}</h2>
+            <h2>После: {{ repair_result.after }}</h2>
+            <div class="repair-statistics">
+              <p>Устранено находок: {{ repair_result.resolved }}</p>
+              <p>Изменено файлов: {{ repair_result.changed_files }}</p>
+              <p>Применено преобразований: {{ repair_result.applied_changes }}</p>
+              <small>Преобразование — одно автоматическое изменение конструкции кода, например параметризация SQL-запроса или добавление CSRF-токена.</small>
+            </div>
+            {% if repair_result.after == 0 %}
+              <p class="repair-success">Повторный статический анализ не обнаружил поддерживаемых уязвимостей.</p>
+            {% else %}
+              <p>Оставшиеся находки требуют ручной проверки или пока не поддерживаются APR.</p>
+            {% endif %}
+          </div>
+          <a class="download-button" href="{{ repair_result.download_url }}">Скачать исправленный ZIP</a>
+        </section>
+      {% endif %}
+
+      <section class="results">
+        {% if findings %}
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Риск</th>
+                  <th>Уязвимость</th>
+                  <th>Расположение</th>
+                  <th>Проблема</th>
+                  <th>Фрагмент кода</th>
+                  <th>Рекомендация</th>
+                  <th>Исправление</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in finding_rows %}
+                  {% set finding = row.finding %}
+                  {% set repair_id = "repair-" ~ loop.index %}
+                  <tr>
+                    <td><span class="badge {{ finding.severity }}">{{ severity_labels.get(finding.severity, finding.severity) }}</span></td>
+                    <td>
+                      <strong>{{ finding.rule_id }}</strong>
+                    </td>
+                    <td><code>{{ finding.file_path }}:{{ finding.line }}</code>{% if finding.related_lines %}<br><small>Выполнение: {{ finding.related_lines | join(', ') }}</small>{% endif %}</td>
+                    <td>
+                      <strong>{{ finding.title }}</strong>
+                      <p>{{ finding.message }}</p>
+                    </td>
+                    <td><code>{{ finding.evidence }}</code></td>
+                    <td>{{ finding.recommendation }}</td>
+                    <td>
+                      {% if row.repair %}
+                        <button type="button" class="repair-toggle row-repair-toggle" aria-expanded="false" aria-controls="{{ repair_id }}">Показать исправление</button>
+                      {% else %}
+                        <span class="repair-unavailable">Пока не поддерживается</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% if row.repair %}
+                    <tr id="{{ repair_id }}" class="repair-row" hidden>
+                      <td colspan="7">
+                        <div class="repair-preview">
+                          <h3>{{ row.repair.title }}</h3>
+                          <p>{{ row.repair.explanation }}</p>
+                          <div class="code-comparison">
+                            <div><strong>Было</strong><pre><code>{{ row.repair.removed }}</code></pre></div>
+                            <div><strong>Предлагается</strong><pre><code>{{ row.repair.added }}</code></pre></div>
+                          </div>
+                          <details>
+                            <summary>Показать технический diff</summary>
+                            <pre><code>{{ row.repair.diff }}</code></pre>
+                          </details>
+                          <p class="repair-note">Предварительный просмотр: загруженный файл не изменяется.</p>
+                        </div>
+                      </td>
+                    </tr>
+                  {% endif %}
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="empty-state">
+            <strong>Проблемы не обнаружены</strong>
+            <span>Проверено файлов: {{ scanned_files }}</span>
+          </div>
+        {% endif %}
+      </section>
+    {% endif %}
+  </main>
+
+  <script>
+    const fileInput = document.getElementById("file-input");
+    const fileList = document.getElementById("file-list");
+
+    if (fileInput && fileList) {
+      fileInput.addEventListener("change", () => {
+        if (!fileInput.files || fileInput.files.length === 0) {
+          fileList.textContent = "Файлы еще не выбраны";
+          return;
+        }
+
+        const names = Array.from(fileInput.files).map((file) => file.name);
+        fileList.textContent = names.join(", ");
+      });
+    }
+    document.querySelectorAll(".row-repair-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const preview = document.getElementById(button.getAttribute("aria-controls"));
+        if (!preview) return;
+        preview.hidden = !preview.hidden;
+        button.setAttribute("aria-expanded", String(!preview.hidden));
+        button.textContent = preview.hidden ? "Показать исправление" : "Скрыть исправление";
+      });
+    });
+  </script>
+</body>
+</html>

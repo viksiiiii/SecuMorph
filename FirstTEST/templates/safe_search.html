@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Безопасный справочный запрос</title>
+</head>
+<body>
+  <main>
+    <a href="/">Назад</a>
+    <h1>Безопасный справочный запрос</h1>
+    {% if row %}
+      <p>{{ row["username"] }}: {{ row["role"] }}</p>
+    {% else %}
+      <p>Пользователь {{ username }} не найден</p>
+    {% endif %}
+  </main>
+</body>
+</html>

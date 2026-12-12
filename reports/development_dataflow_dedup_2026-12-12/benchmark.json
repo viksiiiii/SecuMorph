@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "manifest": "D:\\NAUCHKA2026\\benchmark\\manifest.json",
+  "manifest_sha256": "b226ee1d89dd3f4736309d5cf8c47fd2afb1326e4d4c284f188f2cea4334222e",
+  "source_commits": {
+    "flask-security-audit": "81a6d1f1bd385d8d0e9b42c9f56bb0c30bdef262",
+    "vulnerable-python-app": "bf9c954b327a5ec872b7fd65642760b3837af531"
+  },
+  "methodology": {
+    "matching": {
+      "unit": "CWE + relative file + line tolerance",
+      "line_tolerance": 8,
+      "scope": [
+        "CWE-78",
+        "CWE-79",
+        "CWE-89",
+        "CWE-94",
+        "CWE-352",
+        "CWE-489",
+        "CWE-502"
+      ]
+    },
+    "rule_to_cwe": {
+      "SQLI-": "CWE-89",
+      "CMD-EXEC-": "CWE-78",
+      "XSS-": "CWE-79",
+      "FLASK-CSRF-": "CWE-352",
+      "CSRF-TPL-": "CWE-352",
+      "PY-DANGEROUS-": "CWE-94",
+      "DESERIALIZATION-": "CWE-502",
+      "FLASK-CONFIG-": "CWE-489"
+    },
+    "note": "Metrics cover only the declared CWE scope and use independently documented labels."
+  },
+  "summary": {
+    "cases": 3,
+    "expected_instances": 13,
+    "tp": 13,
+    "fp": 6,
+    "fn": 0,
+    "precision_percent": 68.42,
+    "recall_percent": 100.0,
+    "f1_percent": 81.25
+  },
+  "cases": [
+    {
+      "id": "audit-vulnerable",
+      "kind": "vulnerable",
+      "target": "external/flask-security-audit/app",
+      "expected": 6,
+      "tp": 6,
+      "fp": 2,
+      "fn": 0,
+      "ignored_out_of_scope_findings": 0,
+      "detections": [
+        {
+          "status": "TP",
+          "rule_id": "SQLI-002",
+          "cwe": "CWE-89",
+          "file": "vulnerable_app.py",
+          "line": 63,
+          "related_lines": [
+            69
+          ],
+          "evidence": "query = ("
+        },
+        {
+          "status": "FP",
+          "rule_id": "FLASK-CSRF-001",
+          "cwe": "CWE-352",
+          "file": "vulnerable_app.py",
+          "line": 57,
+          "related_lines": [],
+          "evidence": "def login():"
+        },
+        {
+          "status": "TP",
+          "rule_id": "CMD-EXEC-001",
+          "cwe": "CWE-78",
+          "file": "vulnerable_app.py",
+          "line": 99,
+          "related_lines": [],
+          "evidence": "resultado = os.popen(comando).read()"
+        },
+        {
+          "status": "FP",
+          "rule_id": "FLASK-CSRF-001",
+          "cwe": "CWE-352",
+          "file": "vulnerable_app.py",
+          "line": 94,
+          "related_lines": [],
+          "evidence": "def ping():"
+        },
+        {
+          "status": "TP",
+          "rule_id": "XSS-002",
+          "cwe": "CWE-79",
+          "file": "vulnerable_app.py",
+          "line": 118,
+          "related_lines": [],
+          "evidence": "return render_template_string(template)                     # VULNERABLE"
+        },
+        {
+          "status": "TP",
+          "rule_id": "FLASK-CSRF-001",
+          "cwe": "CWE-352",
+          "file": "vulnerable_app.py",
+          "line": 125,
+          "related_lines": [],
+          "evidence": "def submit_comment():"
+        },
+        {
+          "status": "TP",
+          "rule_id": "XSS-002",
+          "cwe": "CWE-79",
+          "file": "vulnerable_app.py",
+          "line": 145,
+          "related_lines": [],
+          "evidence": "return render_template_string(\"\"\""
+        },
+        {
+          "status": "TP",
+          "rule_id": "FLASK-CONFIG-001",
+          "cwe": "CWE-489",
+          "file": "vulnerable_app.py",
+          "line": 158,
+          "related_lines": [],
+          "evidence": "app.run(host=\"0.0.0.0\", port=5000, debug=True)              # VULNERABLE"
+        }
+      ],
+      "missed_labels": []
+    },
+    {
+      "id": "audit-author-fixed",
+      "kind": "safe-control",
+      "target": "external/flask-security-audit/fixes",
+      "expected": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "ignored_out_of_scope_findings": 0,
+      "detections": [],
+      "missed_labels": []
+    },
+    {
+      "id": "vulnerable-python-app",
+      "kind": "vulnerable",
+      "target": "external/vulnerable-python-app",
+      "expected": 7,
+      "tp": 7,
+      "fp": 4,
+      "fn": 0,
+      "ignored_out_of_scope_findings": 0,
+      "detections": [
+        {
+          "status": "TP",
+          "rule_id": "SQLI-001",
+          "cwe": "CWE-89",
+          "file": "app.py",
+          "line": 75,
+          "related_lines": [],
+          "evidence": "query = f\"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'\""
+        },
+        {
+          "status": "TP",
+          "rule_id": "CMD-EXEC-001",
+          "cwe": "CWE-78",
+          "file": "app.py",
+          "line": 92,
+          "related_lines": [],
+          "evidence": "output = subprocess.check_output(f'ping -c 3 {host}', shell=True, stderr=subprocess.STDOUT)"
+        },
+        {
+          "status": "FP",
+          "rule_id": "FLASK-CSRF-001",
+          "cwe": "CWE-352",
+          "file": "app.py",
+          "line": 112,
+          "related_lines": [],
+          "evidence": "def upload_file():"
+        },
+        {
+          "status": "TP",
+          "rule_id": "XSS-001",
+          "cwe": "CWE-79",
+          "file": "app.py",
+          "line": 132,
+          "related_lines": [],
+          "evidence": "return f'<h1>Search Results for: {query}</h1>'"
+        },
+        {
+          "status": "TP",
+          "rule_id": "PY-DANGEROUS-001",
+          "cwe": "CWE-94",
+          "file": "app.py",
+          "line": 152,
+          "related_lines": [],
+          "evidence": "result = eval(expression)"
+        },
+        {
+          "status": "TP",
+          "rule_id": "DESERIALIZATION-001",
+          "cwe": "CWE-502",
+          "file": "app.py",
+          "line": 163,
+          "related_lines": [],
+          "evidence": "obj = pickle.loads(data)"
+        },
+        {
+          "status": "FP",
+          "rule_id": "FLASK-CSRF-001",
+          "cwe": "CWE-352",
+          "file": "app.py",
+          "line": 159,
+          "related_lines": [],
+          "evidence": "def deserialize():"
+        },
+        {
+          "status": "FP",
+          "rule_id": "FLASK-CSRF-001",
+          "cwe": "CWE-352",
+          "file": "app.py",
+          "line": 170,
+          "related_lines": [],
+          "evidence": "def delete_user(user_id):"
+        },
+        {
+          "status": "FP",
+          "rule_id": "FLASK-CSRF-001",
+          "cwe": "CWE-352",
+          "file": "app.py",
+          "line": 188,
+          "related_lines": [],
+          "evidence": "def parse_xml():"
+        },
+        {
+          "status": "TP",
+          "rule_id": "DESERIALIZATION-002",
+          "cwe": "CWE-502",
+          "file": "app.py",
+          "line": 203,
+          "related_lines": [],
+          "evidence": "parsed = yaml.load(yaml_content)"
+        },
+        {
+          "status": "TP",
+          "rule_id": "FLASK-CONFIG-001",
+          "cwe": "CWE-489",
+          "file": "app.py",
+          "line": 296,
+          "related_lines": [],
+          "evidence": "app.run(host='0.0.0.0', port=5000, debug=True)"
+        }
+      ],
+      "missed_labels": []
+    }
+  ]
+}

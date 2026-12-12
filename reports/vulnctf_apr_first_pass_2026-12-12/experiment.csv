@@ -1,0 +1,2 @@
+﻿project,findings_before,findings_after,resolved_findings,introduced_findings,repair_rate_percent,changed_files,transformations,changed_lines,syntax_valid_after,comments_preserved,scan_before_ms,repair_ms,scan_after_ms,total_ms,peak_memory_mb
+vulnctf-owasp-learning-lab,13,3,10,0,76.92,5,8,30,True,True,31.329,216.025,60.349,307.733,1.556

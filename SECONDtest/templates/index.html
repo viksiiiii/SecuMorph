@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Кабинет обслуживания клиентов{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Единое рабочее пространство для клиентских операций</h1>
+    <p>На портале доступны учетные записи, обработка платежных заявок, публикация уведомлений, формы обратной связи и служебные сетевые проверки.</p>
+  </section>
+
+  <section class="stats" aria-label="Ключевые показатели">
+    <article class="stat">
+      <span>Активные заявки</span>
+      <strong>{{ metrics.active_requests }}</strong>
+    </article>
+    <article class="stat">
+      <span>Ожидают проверки</span>
+      <strong>{{ metrics.pending_reviews }}</strong>
+    </article>
+    <article class="stat">
+      <span>Платежи за смену</span>
+      <strong>{{ metrics.daily_transfers }}</strong>
+    </article>
+    <article class="stat">
+      <span>Открытые каналы</span>
+      <strong>{{ metrics.open_channels }}</strong>
+    </article>
+  </section>
+
+  <section class="two-col">
+    <article class="panel">
+      <h2>Быстрые разделы</h2>
+      <p>Откройте нужный модуль для работы с клиентскими сообщениями, входом в кабинет, уведомлениями и внутренними операциями.</p>
+
+      <div class="actions">
+        <a class="action-link" href="/signin">
+          <strong>Вход в кабинет</strong>
+          <span>Проверка учетной записи сотрудника или клиента.</span>
+        </a>
+        <a class="action-link" href="/feedback">
+          <strong>Обратная связь</strong>
+          <span>Форма для подготовки и просмотра текста обращения.</span>
+        </a>
+        <a class="action-link" href="/bulletin">
+          <strong>Уведомления</strong>
+          <span>Предпросмотр служебного объявления перед публикацией.</span>
+        </a>
+        <a class="action-link" href="/payments">
+          <strong>Платежные заявки</strong>
+          <span>Отправка запроса на перевод и журнал последних операций.</span>
+        </a>
+        <a class="action-link" href="/diagnostics">
+          <strong>Диагностика сети</strong>
+          <span>Проверка доступности служебного узла по имени или адресу.</span>
+        </a>
+      </div>
+    </article>
+
+    <aside class="panel">
+      <h2>Последние платежи</h2>
+      {% if payment_log %}
+        <div class="log-list">
+          <ul>
+            {% for item in payment_log %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% else %}
+        <p class="empty">Журнал пока пуст. После отправки формы платежная операция появится в этом блоке.</p>
+      {% endif %}
+    </aside>
+  </section>
+{% endblock %}

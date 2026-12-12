@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Поиск</title>
+</head>
+<body>
+  <h1>Результаты поиска по запросу {{ query }}</h1>
+  <ul>
+    {% for row in rows %}
+      <li>{{ row["username"] }}: {{ row["bio"] }}</li>
+    {% else %}
+      <li>Ничего не найдено</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>

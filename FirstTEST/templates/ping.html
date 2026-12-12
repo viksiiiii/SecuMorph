@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Демо внедрения команд</title>
+  <style>
+    body { margin: 0; background: #f7f9fc; color: #182230; font-family: Arial, sans-serif; }
+    main { width: min(860px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0; }
+    form, pre { background: #fff; border: 1px solid #d0d5dd; border-radius: 8px; padding: 18px; margin-top: 18px; }
+    input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    button { margin-top: 10px; border: 0; border-radius: 6px; padding: 10px 14px; color: #fff; background: #0f766e; font-weight: 700; }
+    code { background: #eef2f6; border-radius: 4px; padding: 2px 5px; }
+    pre { white-space: pre-wrap; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/">Назад</a>
+    <h1>Демо внедрения команд</h1>
+    <p>Пример вредоносного ввода для Windows: <code>127.0.0.1 &amp; whoami</code></p>
+    <form method="get">
+      <input name="host" value="{{ host }}" placeholder="127.0.0.1">
+      <button type="submit">Запустить ping</button>
+    </form>
+    <pre>{{ output }}</pre>
+  </main>
+</body>
+</html>

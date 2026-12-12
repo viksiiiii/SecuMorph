@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Безопасный профиль</title>
+</head>
+<body>
+  <h1>{{ user["username"] }}</h1>
+  <section>{{ user["bio"] }}</section>
+  <script>
+    window.profileName = {{ user["username"] | tojson }};
+  </script>
+</body>
+</html>

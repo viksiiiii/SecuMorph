@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "created": "2026-12-12",
+  "description": "Independent first-pass evaluation of a previously unused Flask training project. Labels fixed from the author's security review and manual source inspection before running the analyzer.",
+  "matching": {
+    "unit": "CWE + relative file + line tolerance",
+    "line_tolerance": 2,
+    "scope": ["CWE-78", "CWE-79", "CWE-89"]
+  },
+  "sources": [
+    {
+      "id": "vulnctf-owasp-learning-lab",
+      "repository": "https://github.com/guchchi/VulnCTF-OWASP-Learning-Lab",
+      "commit": "9e143be628073bb263448e7878933df1da6d68fa",
+      "license": "MIT",
+      "ground_truth": "docs/SECURITY_REVIEW.md plus manual inspection of app.py and templates/xss.html"
+    }
+  ],
+  "cases": [
+    {
+      "id": "vulnctf-new-holdout",
+      "source_id": "vulnctf-owasp-learning-lab",
+      "target": "external/vulnctf-owasp-learning-lab",
+      "kind": "vulnerable",
+      "labels": [
+        {"cwe": "CWE-89", "file": "app.py", "line": 46, "name": "SQL injection in challenge_sqli"},
+        {"cwe": "CWE-78", "file": "app.py", "line": 106, "name": "Command injection in challenge_command"},
+        {"cwe": "CWE-79", "file": "templates/xss.html", "line": 31, "name": "Reflected XSS in search output"},
+        {"cwe": "CWE-79", "file": "templates/xss.html", "line": 37, "name": "Stored XSS in comments"}
+      ]
+    }
+  ]
+}

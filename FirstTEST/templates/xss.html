@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Демо отраженной XSS</title>
+  <style>
+    body { margin: 0; background: #f7f9fc; color: #182230; font-family: Arial, sans-serif; }
+    main { width: min(860px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0; }
+    form { display: flex; gap: 8px; margin: 18px 0; }
+    input { flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    button { border: 0; border-radius: 6px; padding: 10px 14px; color: #fff; background: #0f766e; font-weight: 700; }
+    .preview { background: #fff; border: 1px solid #d0d5dd; border-radius: 8px; padding: 18px; }
+    code { background: #eef2f6; border-radius: 4px; padding: 2px 5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/">Назад</a>
+    <h1>Демо отраженной XSS</h1>
+    <p>Пример вредоносного ввода: <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></p>
+    <form method="get">
+      <input name="comment" value="{{ comment }}" placeholder="Введите комментарий">
+      <button type="submit">Показать</button>
+    </form>
+    <section class="preview">
+      <h2>Отображенный комментарий</h2>
+      <div>{{ comment | safe }}</div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,2 @@
+﻿id,kind,target,expected,tp,fp,fn,ignored_out_of_scope_findings
+vulnctf-new-holdout,vulnerable,external/vulnctf-owasp-learning-lab,4,4,2,0,7

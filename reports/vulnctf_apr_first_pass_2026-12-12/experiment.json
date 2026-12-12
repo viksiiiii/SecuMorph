@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-12T19:32:05.934715+00:00",
+  "methodology_note": "Resolved and introduced findings are measured by rule ID, relative file path, and normalized evidence. Precision and recall require an independently labeled corpus and are not inferred here.",
+  "summary": {
+    "projects": 1,
+    "findings_before": 13,
+    "findings_after": 3,
+    "resolved_findings": 10,
+    "introduced_findings": 0,
+    "repair_rate_percent": 76.92,
+    "all_syntax_valid": true,
+    "all_comments_preserved": true
+  },
+  "projects": [
+    {
+      "project": "vulnctf-owasp-learning-lab",
+      "source_path": "D:\\NAUCHKA2026\\benchmark\\external\\vulnctf-owasp-learning-lab",
+      "scanned_files": 9,
+      "findings_before": 13,
+      "findings_after": 3,
+      "resolved_findings": 10,
+      "introduced_findings": 0,
+      "repair_rate_percent": 76.92,
+      "changed_files": 5,
+      "transformations": 8,
+      "changed_lines": 30,
+      "syntax_valid_after": true,
+      "syntax_errors": [],
+      "comments_before": 5,
+      "comments_preserved": true,
+      "tests_before": {
+        "status": "not_run"
+      },
+      "tests_after": {
+        "status": "not_run"
+      },
+      "scan_before_ms": 31.329,
+      "repair_ms": 216.025,
+      "scan_after_ms": 60.349,
+      "total_ms": 307.733,
+      "peak_memory_mb": 1.556,
+      "rules_before": {
+        "CMD-EXEC-001": 1,
+        "CSRF-TPL-001": 3,
+        "FLASK-CONFIG-001": 1,
+        "FLASK-CSRF-001": 3,
+        "SQLI-002": 1,
+        "XSS-TPL-001": 4
+      },
+      "rules_after": {
+        "CMD-EXEC-001": 1,
+        "FLASK-CONFIG-001": 1,
+        "SQLI-002": 1
+      },
+      "resolved_by_rule": {
+        "CSRF-TPL-001": 3,
+        "FLASK-CSRF-001": 3,
+        "XSS-TPL-001": 4
+      },
+      "introduced_by_rule": {}
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "created": "2026-12-12",
+  "description": "Final untouched holdout: author-documented vulnerable and secure routes in a separate Flask lab.",
+  "matching": {
+    "unit": "CWE + relative file + line tolerance",
+    "line_tolerance": 8,
+    "scope": ["CWE-78", "CWE-79", "CWE-89", "CWE-94", "CWE-352", "CWE-489", "CWE-502"]
+  },
+  "sources": [
+    {
+      "id": "security-assessment-lab",
+      "repository": "https://github.com/thomasbeo/WebApplicationSecurityAssessmentLab",
+      "commit": "c7a274622b17ef47a7a43ffcbd4591171085ddbe",
+      "ground_truth": "README vulnerability table and app/security_findings.py"
+    }
+  ],
+  "cases": [
+    {
+      "id": "security-assessment-lab",
+      "source_id": "security-assessment-lab",
+      "target": "external/final-flask-holdout2/app",
+      "kind": "mixed-vulnerable-and-safe",
+      "labels": [
+        {"cwe": "CWE-89", "file": "routes.py", "line": 44, "name": "SQL injection in vulnerable product search"},
+        {"cwe": "CWE-79", "file": "templates/xss.html", "line": 47, "name": "Reflected XSS using Jinja safe filter"}
+      ]
+    }
+  ]
+}

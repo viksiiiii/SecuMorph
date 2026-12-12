@@ -1,0 +1,4 @@
+﻿id,kind,target,expected,tp,fp,fn,ignored_out_of_scope_findings
+audit-vulnerable,vulnerable,external/flask-security-audit/app,6,6,2,0,0
+audit-author-fixed,safe-control,external/flask-security-audit/fixes,0,0,0,0,0
+vulnerable-python-app,vulnerable,external/vulnerable-python-app,7,7,4,0,0

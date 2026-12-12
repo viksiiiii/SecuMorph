@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Демо SQL-инъекции</title>
+  <style>
+    body { margin: 0; background: #f7f9fc; color: #182230; font-family: Arial, sans-serif; }
+    main { width: min(860px, calc(100% - 32px)); margin: 0 auto; padding: 32px 0; }
+    form, .box { background: #fff; border: 1px solid #d0d5dd; border-radius: 8px; padding: 18px; margin-top: 18px; }
+    label { display: block; margin-bottom: 12px; font-weight: 700; }
+    input { width: 100%; margin-top: 6px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    button { border: 0; border-radius: 6px; padding: 10px 14px; color: #fff; background: #0f766e; font-weight: 700; }
+    code { display: block; white-space: pre-wrap; background: #eef2f6; border-radius: 6px; padding: 10px; }
+    .ok { color: #0f766e; font-weight: 700; }
+    .error { color: #b42318; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="/">Назад</a>
+    <h1>Демо входа с SQL-инъекцией</h1>
+    <p>Атакующий логин: <strong>' OR '1'='1' --</strong></p>
+    <form method="post">
+      <label>
+        Имя пользователя
+        <input name="username" placeholder="admin">
+      </label>
+      <label>
+        Пароль
+        <input name="password" placeholder="любой">
+      </label>
+      <button type="submit">Войти</button>
+    </form>
+
+    {% if user %}
+      <p class="ok">Вход выполнен как {{ user["username"] }}, роль: {{ user["role"] }}</p>
+    {% elif error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if query %}
+      <section class="box">
+        <h2>Выполненный SQL-запрос</h2>
+        <code>{{ query }}</code>
+      </section>
+    {% endif %}
+  </main>
+</body>
+</html>
